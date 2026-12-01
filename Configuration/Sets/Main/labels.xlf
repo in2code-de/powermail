@@ -109,6 +109,30 @@
 			<trans-unit id="settings.description.plugin.tx_powermail.settings.db.hidden">
 				<source>Add mails with hidden flag (e.g. 1)</source>
 			</trans-unit>
+			<trans-unit id="settings.plugin.tx_powermail.settings.marketing.enable">
+				<source>Enable Google Conversion</source>
+			</trans-unit>
+			<trans-unit id="settings.description.plugin.tx_powermail.settings.marketing.enable">
+				<source>Enable JavaScript for google conversion - This is interesting if you want to track every submit in your Google Adwords account for a complete conversion.</source>
+			</trans-unit>
+			<trans-unit id="settings.plugin.tx_powermail.settings.marketing.google_conversion_id">
+				<source>Google Conversion Id</source>
+			</trans-unit>
+			<trans-unit id="settings.description.plugin.tx_powermail.settings.marketing.google_conversion_id">
+				<source>Add your google conversion id (see www.google.com/adwords for details)</source>
+			</trans-unit>
+			<trans-unit id="settings.plugin.tx_powermail.settings.marketing.google_conversion_label">
+				<source>Google Conversion Label</source>
+			</trans-unit>
+			<trans-unit id="settings.description.plugin.tx_powermail.settings.marketing.google_conversion_label">
+				<source>Add your google conversion label (see www.google.com/adwords for details)</source>
+			</trans-unit>
+			<trans-unit id="settings.plugin.tx_powermail.settings.marketing.google_conversion_language">
+				<source>Google Conversion Language</source>
+			</trans-unit>
+			<trans-unit id="settings.description.plugin.tx_powermail.settings.marketing.google_conversion_language">
+				<source>Add your google conversion language (see www.google.com/adwords for details)</source>
+			</trans-unit>
 			<trans-unit id="settings.plugin.tx_powermail.settings.main.pid">
 				<source>Storage PID</source>
 			</trans-unit>

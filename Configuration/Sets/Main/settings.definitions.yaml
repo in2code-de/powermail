@@ -72,6 +72,23 @@ settings:
     type: int
     category: powermail.db
 
+  plugin.tx_powermail.settings.marketing.enable:
+    default: false
+    type: bool
+    category: powermail.marketing
+  plugin.tx_powermail.settings.marketing.google_conversion_id:
+    default: 1234567890
+    type: int
+    category: powermail.marketing
+  plugin.tx_powermail.settings.marketing.google_conversion_label:
+    default: 'abcdefghijklmnopqrs'
+    type: text
+    category: powermail.marketing
+  plugin.tx_powermail.settings.marketing.google_conversion_language:
+    default: 'en'
+    type: text
+    category: powermail.marketing
+
   plugin.tx_powermail.settings.main.pid:
     category: powermail
     default: ''
