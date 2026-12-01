@@ -12,6 +12,9 @@
 			<trans-unit id="back" resname="back">
 				<source>Go back</source>
 			</trans-unit>
+			<trans-unit id="multistep_navigation" resname="multistep_navigation">
+				<source>Form steps</source>
+			</trans-unit>
 			<trans-unit id="\In2code\Powermail\Domain\Model\Mail.senderName" resname="\In2code\Powermail\Domain\Model\Mail.senderName">
 				<source>Senders Name</source>
 			</trans-unit>

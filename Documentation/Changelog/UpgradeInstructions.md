@@ -40,6 +40,27 @@ The shipped templates `Form/Form.html` and `Form/Confirmation.html` now pass
 so the markup does not change. If you turn the feature on and use your own copies of these templates,
 add the attribute there as well - see ForAdministrators/Installation.
 
+### Accessible step navigation in multistep forms
+
+The step navigation of multistep forms (`settings.main.moresteps`) has a translatable accessible name now.
+The hard-coded English `aria-label="Multistep form page"` is replaced by the new label `multistep_navigation`
+in `Resources/Private/Language/locallang.xlf` ("Form steps"). The button of the current step is marked with
+`aria-current="step"`, all other buttons get `aria-current="false"`. The JavaScript moves the attribute
+together with the class `active` when the visitor changes the step.
+
+If you use your own copy of `Form/Form.html`, update the navigation there as well:
+
+```html
+<div class="btn-group powermail_multistep_navigation" role="group" aria-label="{f:translate(key: 'multistep_navigation')}">
+    <f:for each="{form.pages}" as="page" iteration="iterationPages">
+        <button class="btn btn-secondary{f:if(condition:iterationPages.isFirst,then:' active')}" type="button" aria-current="{f:if(condition:iterationPages.isFirst,then:'step',else:'false')}" ...>{page.title}</button>
+    </f:for>
+</div>
+```
+
+Without this change `aria-current` is still set by the JavaScript once the form is loaded, but the
+navigation keeps the old English label.
+
 ## Version 13.1.1
 
 ### ViewHelpers in values that powermail parses with Fluid
