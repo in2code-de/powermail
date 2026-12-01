@@ -2,6 +2,13 @@
 
 ## Spamcheck in powermail
 
+### Note for version 13.2.0 and later
+
+Due to the prevention of the "Too many interations" exception, the `SpamDetectedException` was introduced. It catches
+the notice before rendering.
+
+From version 14.0.0 the warning is available again.
+
 ### Introduction
 
 ![bestpractice_spamshield1](../../Images/bestpractice_spamshield1.png)
