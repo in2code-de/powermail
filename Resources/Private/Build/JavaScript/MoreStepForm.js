@@ -83,10 +83,9 @@ export default function MoreStepForm() {
     let buttons = form.querySelectorAll('[data-powermail-morestep-current]');
     let activePageIndex = getActivePageIndex(form);
     for (let i = 0; i < buttons.length; i++) {
-      buttons[i].classList.remove(buttonActiveClass);
-      if (i === activePageIndex) {
-        buttons[i].classList.add(buttonActiveClass);
-      }
+      const isActive = i === activePageIndex;
+      buttons[i].classList.toggle(buttonActiveClass, isActive);
+      buttons[i].setAttribute('aria-current', isActive ? 'step' : 'false');
     }
   };
 
