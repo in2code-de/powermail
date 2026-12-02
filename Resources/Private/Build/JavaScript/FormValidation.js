@@ -463,7 +463,7 @@ class Form {
     errorContainer.setAttribute('data-powermail-error', this.#getFieldIdentifier(field));
     errorContainer.setAttribute('id', this.#getFieldIdentifier(field) + '-errormessage');
     errorContainer.setAttribute('aria-live', 'polite');
-    field.setAttribute('aria-describedby', this.#getFieldIdentifier(field) + '-errormessage');
+    this.#addAriaDescribedBy(field, this.#getFieldIdentifier(field) + '-errormessage');
     let errorElement = document.createElement('li');
     errorContainer.appendChild(errorElement);
     let textNode = document.createTextNode(message);
@@ -486,7 +486,27 @@ class Form {
     if (errorMessageContainer !== null) {
       errorMessageContainer.remove();
     }
-    field.removeAttribute('aria-describedby');
+    this.#removeAriaDescribedBy(field, this.#getFieldIdentifier(field) + '-errormessage');
+  };
+
+  #addAriaDescribedBy(field, id) {
+    let ids = (field.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
+    ids = ids.filter(function(existingId) {
+      return existingId !== id;
+    });
+    ids.unshift(id);
+    field.setAttribute('aria-describedby', ids.join(' '));
+  };
+
+  #removeAriaDescribedBy(field, id) {
+    let ids = (field.getAttribute('aria-describedby') || '').split(' ').filter(function(existingId) {
+      return existingId !== '' && existingId !== id;
+    });
+    if (ids.length > 0) {
+      field.setAttribute('aria-describedby', ids.join(' '));
+    } else {
+      field.removeAttribute('aria-describedby');
+    }
   };
 
   #getFieldValue(field) {
