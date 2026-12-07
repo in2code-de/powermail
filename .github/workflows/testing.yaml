@@ -29,6 +29,8 @@ jobs:
           - 8.2
           - 8.3
           - 8.4
+          - 8.5
+          - 8.6
   typoscript-lint:
     name: "TypoScript linter"
     runs-on: ubuntu-24.04
@@ -97,6 +99,8 @@ jobs:
           - 8.2
           - 8.3
           - 8.4
+          - 8.5
+          - 8.6
   functional-tests:
     name: "PHP Functional Tests"
     runs-on: ubuntu-24.04
@@ -122,3 +126,5 @@ jobs:
           - 8.2
           - 8.3
           - 8.4
+          - 8.5
+          - 8.6
