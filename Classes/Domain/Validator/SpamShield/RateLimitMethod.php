@@ -97,9 +97,7 @@ class RateLimitMethod extends AbstractMethod
             throw new \InvalidArgumentException('Interval must be a string!', 1671448703);
         }
 
-        if (@\DateInterval::createFromDateString($interval) === false) {
-            // @todo Remove check and exception when compatibility of PHP >= 8.3
-            // @see https://www.php.net/manual/de/class.datemalformedintervalstringexception.php
+        if ($this->isIntervalValid($interval) === false) {
             throw new \InvalidArgumentException(
                 \sprintf(
                     'Interval is not valid, "%s" given!',
@@ -110,6 +108,18 @@ class RateLimitMethod extends AbstractMethod
         }
 
         return $interval;
+    }
+
+    protected function isIntervalValid(string $interval): bool
+    {
+        try {
+            // Procedural variant returns false on all PHP versions, the static method throws since PHP 8.3
+            $isValid = \date_interval_create_from_date_string($interval) !== false;
+        } catch (\Throwable) {
+            $isValid = false;
+        }
+
+        return $isValid;
     }
 
     /**
