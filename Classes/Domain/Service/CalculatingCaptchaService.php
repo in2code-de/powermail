@@ -166,7 +166,6 @@ class CalculatingCaptchaService
             );
         }
 
-        imagedestroy($imageResource);
         return $this->getPathAndFilename(false, $addHash);
     }
 
