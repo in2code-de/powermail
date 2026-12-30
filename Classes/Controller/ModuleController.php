@@ -399,8 +399,11 @@ class ModuleController extends AbstractController
             $fileName = basename($file);
             $folder = dirname($file) . '/';
             $service = GeneralUtility::makeInstance(\In2code\Powermail\Domain\Service\UploadFolderService::class);
-            $absoluteFileName = $service->getAbsoluteLocalPath($folder, $fileName);
-            if ($absoluteFileName !== '' && is_file($absoluteFileName) && $this->isValidHmac($absoluteFileName, $queryParams['hmac'])) {
+            $fileIdentifier = $service->getFileIdentifier($folder, $fileName);
+            $absoluteFileName = $fileIdentifier !== '' && $this->isValidHmac($fileIdentifier, $queryParams['hmac'])
+                ? $service->getAbsoluteLocalPath($folder, $fileName)
+                : '';
+            if ($absoluteFileName !== '' && is_file($absoluteFileName)) {
                 (mime_content_type($absoluteFileName) === false) ? $mimeType = '' : $mimeType = mime_content_type($absoluteFileName);
                 return $this->responseFactory->createResponse()
                     ->withHeader('Content-Type', $mimeType)

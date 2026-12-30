@@ -266,7 +266,7 @@ class SendMailService
             $uploadService = GeneralUtility::makeInstance(UploadService::class);
             foreach ($uploadService->getFiles() as $file) {
                 if ($file->isUploaded() && $file->isValid() && $file->isFileExisting()) {
-                    $message->attachFromPath($file->getNewPathAndFilename(true));
+                    $message->attachFromPath($file->getNewPathAndFilename(true), $file->getNewName());
                 }
             }
         }
