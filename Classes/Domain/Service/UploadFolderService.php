@@ -103,6 +103,21 @@ class UploadFolderService implements SingletonInterface
     }
 
     /**
+     * Stable identifier of a file inside the configured folder, e.g. to create an HMAC from it.
+     *
+     * For FAL folders this is the combined identifier (e.g. "2:/tx_powermail/file.pdf") and not the
+     * local path, because a remote storage returns another temporary path on every call. For legacy
+     * folders it is the absolute path. Empty if a FAL file does not exist.
+     */
+    public function getFileIdentifier(string $folder, string $fileName): string
+    {
+        if ($this->isFalCombinedIdentifier($folder)) {
+            return $this->getFalFile($folder, $fileName)?->getCombinedIdentifier() ?? '';
+        }
+        return GeneralUtility::getFileAbsFileName($folder . $fileName);
+    }
+
+    /**
      * Whether a file with the given name exists in the configured folder.
      */
     public function fileExists(string $folder, string $fileName): bool

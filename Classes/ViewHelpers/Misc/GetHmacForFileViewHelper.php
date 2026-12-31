@@ -29,12 +29,7 @@ class GetHmacForFileViewHelper extends AbstractTagBasedViewHelper
         $path = $this->arguments['path'] ?? $this->uploadPathFallback;
 
         $service = GeneralUtility::makeInstance(UploadFolderService::class);
-        if ($service->isFalCombinedIdentifier((string)$path)) {
-            $absFileName = $service->getAbsoluteLocalPath((string)$path, (string)$fileName);
-        } else {
-            $absFileName = GeneralUtility::getFileAbsFileName($path . $fileName);
-        }
 
-        return BasicFileUtility::getHmacForFile($absFileName);
+        return BasicFileUtility::getHmacForFile($service->getFileIdentifier((string)$path, (string)$fileName));
     }
 }
